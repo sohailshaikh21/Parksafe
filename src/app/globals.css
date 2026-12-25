@@ -553,3 +553,8 @@ img[alt*="signup" i] {
 .auth-switch {
   transform: translateY(-22px) !important;
 }
+img[src*="signup-hero"] {
+  clip-path: inset(0 0 18% 0) !important;
+  -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 86%);
+  mask-image: linear-gradient(to bottom, #000 72%, transparent 86%);
+}

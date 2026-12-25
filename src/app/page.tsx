@@ -1,26 +1,23 @@
-import { Suspense } from 'react'
-import { createClient } from '@/lib/supabase/server'
+import { redirect } from 'next/navigation';
+import { createClient } from '@/lib/supabase/server';
+import LogoutButton from '@/components/LogoutButton';
 
-export const instant = false
+export const instant = false;
 
-async function TestData() {
-  const supabase = await createClient()
-  const { data, error } = await supabase.from('test_connection').select('*')
+export default async function Home() {
+  const supabase = await createClient();
+  const { data: { user } } = await supabase.auth.getUser();
 
-  if (error) {
-    return <pre className="text-red-600">{error.message}</pre>
+  if (!user) {
+    redirect('/login');
   }
 
-  return <pre>{JSON.stringify(data, null, 2)}</pre>
-}
-
-export default function Home() {
   return (
-    <main className="p-8">
-      <h1 className="text-xl font-bold mb-4">ParkEasy M0 Test</h1>
-      <Suspense fallback={<p>Loading...</p>}>
-        <TestData />
-      </Suspense>
+    <main style={{ padding: 24 }}>
+      <h1>ParkEasy</h1>
+      <p>Logged in as: {user.email}</p>
+      <p>Home screen M4 me banegi.</p>
+      <LogoutButton />
     </main>
-  )
+  );
 }
