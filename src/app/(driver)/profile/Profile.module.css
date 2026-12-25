@@ -1,0 +1,749 @@
+.pageShell {
+  box-sizing: border-box;
+  width: 100%;
+  height: 100dvh;
+  min-height: 100dvh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 16px;
+  background: radial-gradient(ellipse at 50% 45%, #f7fff8 0%, #e9f8ee 68%, #e2f7e8 100%);
+  color: #0b3552;
+}
+
+.phoneFrame {
+  box-sizing: border-box;
+  width: min(100%, 795px);
+  height: min(860px, calc(100dvh - 16px));
+  max-height: calc(100dvh - 16px);
+  min-height: 0;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #fff;
+  border: 5px solid #16b96b;
+  border-radius: 58px;
+  box-shadow: 0 8px 26px #0d8b463f, inset 0 0 0 2px #0e914b21;
+  padding: 18px 16px 0;
+}
+
+.profileContent {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding-bottom: 8px;
+  scrollbar-width: none;
+}
+
+.profileContent::-webkit-scrollbar {
+  display: none;
+}
+
+.topbar {
+  height: 92px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 0 20px 0 25px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #087b3c;
+  font-size: 42px;
+  font-weight: 800;
+  letter-spacing: -1.7px;
+  line-height: 1;
+}
+
+.brandPin {
+  width: 58px;
+  height: 72px;
+  object-fit: contain;
+}
+
+.settingsButton {
+  border: 0;
+  background: transparent;
+  color: #0b3552;
+  padding: 8px 0;
+  cursor: pointer;
+}
+
+.profileHead {
+  display: flex;
+  align-items: center;
+  gap: 38px;
+  padding: 5px 25px 28px;
+}
+
+.avatar {
+  width: 174px;
+  height: 174px;
+  border-radius: 50%;
+  flex: none;
+  object-fit: cover;
+}
+
+.profileMeta {
+  min-width: 0;
+}
+
+.profileMeta h1 {
+  margin: 0 0 12px;
+  font-size: 48px;
+  line-height: 1.12;
+  font-weight: 800;
+  letter-spacing: -1.5px;
+  color: #0b3552;
+}
+
+.phoneLine {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 36px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.rule {
+  height: 1.5px;
+  background: #dce5e3;
+  margin: 0 20px 17px;
+}
+
+.vehicleSection {
+  border: 1.5px solid #e7eceb;
+  border-radius: 29px;
+  padding: 9px 8px 7px;
+  box-shadow: 0 1px 4px #0835520d;
+  margin-bottom: 19px;
+}
+
+.sectionTitle {
+  width: 100%;
+  height: 72px;
+  border: 0;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 0 20px;
+  color: #0b3552;
+  text-align: left;
+  font-size: 34px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.chev {
+  margin-left: auto;
+  flex: none;
+}
+
+.vehicleCard {
+  height: 116px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 13px;
+  background: #edf7ff;
+  border-radius: 25px;
+}
+
+.vehicleDetails {
+  min-width: 0;
+  height: 100%;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.vehicleImage {
+  width: 155px;
+  height: 88px;
+  flex: none;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+.vehicleInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  flex: 1;
+}
+
+.vehicleInfo strong {
+  font-size: 29px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.vehicleInfo span {
+  font-size: 25px;
+}
+
+.vehicleDivider {
+  width: 1.5px;
+  height: 68px;
+  flex: none;
+  background: #9bb8c7;
+}
+
+.addVehicle {
+  height: 74px;
+  min-width: 226px;
+  flex: none;
+  border: 2px solid #159750;
+  border-radius: 42px;
+  background: #fff;
+  color: #168a4a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 24px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.menuRow {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  border: 1.5px solid #e6eceb;
+  border-radius: 27px;
+  background: #fff;
+  color: #0b3552;
+  padding: 0 24px;
+  text-align: left;
+  box-shadow: 0 1px 4px #0835520b;
+  margin-bottom: 15px;
+  cursor: pointer;
+}
+
+.menuRow > span {
+  font-size: 34px;
+  font-weight: 600;
+}
+
+.favRow {
+  height: 91px;
+}
+
+.languageRow {
+  height: 105px;
+}
+
+.twoLine {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.twoLine b {
+  font-size: 33px;
+  font-weight: 600;
+}
+
+.twoLine small {
+  font-size: 25px;
+  color: #52677a;
+}
+
+.hostBanner {
+  min-height: 164px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 17px;
+  margin: 24px 0 29px;
+  border-radius: 26px;
+  border: 1.5px solid #b9efd0;
+  background: linear-gradient(110deg, #d9f9e4, #e7fbed);
+}
+
+.hostBanner img {
+  width: 205px;
+  height: 136px;
+  flex: none;
+  object-fit: contain;
+  border-right: 2px solid #159750;
+  padding-right: 13px;
+}
+
+.hostCopy {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  flex: 1;
+}
+
+.hostCopy strong {
+  font-size: 29px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.hostCopy span {
+  font-size: 20px;
+  line-height: 1.45;
+}
+
+.hostBanner button {
+  border: 0;
+  border-radius: 24px;
+  background: linear-gradient(135deg, #18c66b, #008b43);
+  color: #fff;
+  font-size: 22px;
+  font-weight: 700;
+  padding: 20px 18px;
+  white-space: nowrap;
+  box-shadow: 0 4px 8px #00783726;
+  cursor: pointer;
+}
+
+.compactRow {
+  height: 83px;
+  margin-bottom: 13px;
+}
+
+.logoutRow > span {
+  color: #dc3038;
+}
+
+.logoutRow:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.logoutError {
+  margin: -4px 24px 12px;
+  color: #dc3038;
+  font-size: 14px;
+}
+
+.bottomNav {
+  position: relative;
+  z-index: 2;
+  flex: 0 0 auto;
+  min-height: 132px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  align-items: stretch;
+  background: #fffffffA;
+  border-top: 1px solid #e9efed;
+  padding: 7px 9px 0;
+}
+
+.navItem {
+  border: 0;
+  background: transparent;
+  color: #0b3552;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  font-size: 22px;
+  font-weight: 500;
+  border-radius: 34px;
+  padding: 8px 4px;
+  position: relative;
+  z-index: 2;
+  cursor: pointer;
+}
+
+.navIconWrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 49px;
+}
+
+.selected {
+  background: linear-gradient(145deg, #20c96c, #00954a);
+  color: #fff;
+}
+
+.notificationDot {
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  background: #e52b37;
+  border-radius: 50%;
+  right: -2px;
+  top: 0;
+  border: 1px solid #fff;
+}
+
+.bottomWave {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 53px;
+  background: linear-gradient(170deg, transparent 0 28%, #d7f7df 29% 58%, #b8efca 59% 100%);
+  clip-path: polygon(0 25%, 18% 48%, 35% 65%, 54% 43%, 73% 57%, 100% 20%, 100% 100%, 0 100%);
+}
+
+@media (min-width: 640px) and (max-height: 840px) {
+  .phoneFrame {
+    height: max-content;
+    max-height: none;
+    flex: 0 0 auto;
+    padding: 18px 16px 0;
+  }
+
+  .profileContent {
+    flex: 0 0 auto;
+    min-height: auto;
+    overflow: visible;
+    padding-bottom: 8px;
+  }
+
+  .bottomNav {
+    min-height: 0;
+    height: 132px;
+  }
+}
+
+@media (min-width: 640px) and (max-height: 680px) {
+  .phoneFrame {
+    zoom: 0.42;
+  }
+}
+
+@media (min-width: 640px) and (min-height: 681px) and (max-height: 720px) {
+  .phoneFrame {
+    zoom: 0.45;
+  }
+}
+
+@media (min-width: 640px) and (min-height: 721px) and (max-height: 760px) {
+  .phoneFrame {
+    zoom: 0.48;
+  }
+}
+
+@media (min-width: 640px) and (min-height: 761px) and (max-height: 780px) {
+  .phoneFrame {
+    zoom: 0.5;
+  }
+}
+
+@media (min-width: 640px) and (min-height: 781px) and (max-height: 800px) {
+  .phoneFrame {
+    zoom: 0.52;
+  }
+}
+
+@media (min-width: 640px) and (min-height: 801px) and (max-height: 820px) {
+  .phoneFrame {
+    zoom: 0.53;
+  }
+}
+
+@media (min-width: 640px) and (min-height: 821px) and (max-height: 840px) {
+  .phoneFrame {
+    zoom: 0.55;
+  }
+}
+
+@media (max-width: 639px) {
+  .pageShell {
+    height: 100svh;
+    min-height: 100svh;
+    padding: 0;
+    align-items: stretch;
+  }
+
+  .phoneFrame {
+    width: 100%;
+    height: 100svh;
+    min-height: 0;
+    max-height: 100svh;
+    border-width: 3px;
+    border-radius: 0;
+    padding: 12px 10px 0;
+  }
+
+  .profileContent {
+    overflow-y: auto;
+    padding-bottom: 8px;
+  }
+
+  .topbar {
+    height: 67px;
+    padding: 0 12px;
+  }
+
+  .brand {
+    font-size: 29px;
+    gap: 6px;
+  }
+
+  .brandPin {
+    width: 43px;
+    height: 54px;
+  }
+
+  .settingsButton svg {
+    width: 34px;
+    height: 34px;
+  }
+
+  .profileHead {
+    gap: 16px;
+    padding: 4px 8px 19px;
+  }
+
+  .avatar {
+    width: 100px;
+    height: 100px;
+  }
+
+  .profileMeta h1 {
+    font-size: 27px;
+    margin-bottom: 8px;
+    letter-spacing: -0.7px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .phoneLine {
+    font-size: 19px;
+    gap: 5px;
+    overflow: hidden;
+  }
+
+  .phoneLine svg {
+    width: 23px;
+    height: 23px;
+    flex: none;
+  }
+
+  .phoneLine span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .rule {
+    margin: 0 8px 11px;
+  }
+
+  .vehicleSection {
+    border-radius: 19px;
+    padding: 5px;
+    margin-bottom: 12px;
+  }
+
+  .sectionTitle {
+    height: 48px;
+    gap: 13px;
+    padding: 0 10px;
+    font-size: 21px;
+  }
+
+  .sectionTitle svg:first-child {
+    width: 37px;
+    height: 37px;
+  }
+
+  .vehicleCard {
+    height: 76px;
+    gap: 7px;
+    padding: 5px;
+    border-radius: 16px;
+  }
+
+  .vehicleDetails {
+    gap: 7px;
+  }
+
+  .vehicleImage {
+    width: 86px;
+    height: 61px;
+  }
+
+  .vehicleInfo {
+    gap: 1px;
+  }
+
+  .vehicleInfo strong {
+    font-size: 15px;
+  }
+
+  .vehicleInfo span {
+    font-size: 14px;
+  }
+
+  .vehicleDivider {
+    height: 48px;
+  }
+
+  .addVehicle {
+    min-width: 0;
+    height: 48px;
+    padding: 0 8px;
+    gap: 4px;
+    font-size: 13px;
+    border-width: 1.5px;
+  }
+
+  .addVehicle svg {
+    width: 23px;
+    height: 23px;
+  }
+
+  .menuRow {
+    gap: 14px;
+    padding: 0 13px;
+    border-radius: 18px;
+    margin-bottom: 10px;
+  }
+
+  .menuRow > span {
+    font-size: 21px;
+  }
+
+  .menuRow svg:first-child {
+    width: 37px;
+    height: 37px;
+  }
+
+  .menuRow .chev {
+    width: 22px;
+    height: 22px;
+  }
+
+  .favRow {
+    height: 61px;
+  }
+
+  .languageRow {
+    height: 70px;
+  }
+
+  .twoLine b {
+    font-size: 20px;
+  }
+
+  .twoLine small {
+    font-size: 14px;
+  }
+
+  .hostBanner {
+    min-height: 105px;
+    gap: 7px;
+    padding: 7px;
+    margin: 15px 0 17px;
+    border-radius: 17px;
+  }
+
+  .hostBanner img {
+    width: 103px;
+    height: 88px;
+    padding-right: 6px;
+    border-right-width: 1px;
+  }
+
+  .hostCopy {
+    gap: 2px;
+  }
+
+  .hostCopy strong {
+    font-size: 16px;
+  }
+
+  .hostCopy span {
+    font-size: 11px;
+    line-height: 1.35;
+  }
+
+  .hostBanner button {
+    font-size: 12px;
+    padding: 12px 9px;
+    border-radius: 15px;
+  }
+
+  .compactRow {
+    height: 56px;
+    margin-bottom: 8px;
+  }
+
+  .bottomNav {
+    min-height: 91px;
+    height: 91px;
+    padding: 4px 5px 0;
+  }
+
+  .navItem {
+    font-size: 13px;
+    gap: 2px;
+    border-radius: 23px;
+  }
+
+  .navIconWrap {
+    height: 34px;
+  }
+
+  .navIconWrap svg {
+    width: 30px;
+    height: 30px;
+  }
+
+  .bottomWave {
+    height: 33px;
+  }
+}
+
+@media (max-width: 360px) {
+  .profileMeta h1 {
+    font-size: 24px;
+  }
+
+  .phoneLine {
+    font-size: 16px;
+  }
+
+  .vehicleImage {
+    width: 70px;
+  }
+
+  .vehicleInfo strong {
+    font-size: 13px;
+  }
+
+  .addVehicle {
+    font-size: 11px;
+    padding: 0 5px;
+  }
+
+  .hostBanner img {
+    width: 88px;
+  }
+
+  .hostBanner button {
+    padding: 10px 7px;
+  }
+}

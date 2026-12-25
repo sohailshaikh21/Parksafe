@@ -1,14 +1,14 @@
 'use client';
 
-import { useState, type FormEvent, type ReactNode } from 'react';
-import Image from 'next/image';
+import { useState } from 'react';
 import { useRouter } from 'next/navigation';
+import Link from 'next/link';
 import { createClient } from '@/lib/supabase/client';
 
-type IconName = 'mail' | 'lock' | 'eye' | 'eyeOff' | 'phone' | 'user';
+type IconName = 'mail' | 'lock' | 'eye' | 'eyeOff' | 'phone' | 'user' | 'check';
 
 function Icon({ name, size = 20 }: { name: IconName; size?: number }) {
-  const props = {
+  const common = {
     width: size,
     height: size,
     viewBox: '0 0 24 24',
@@ -20,7 +20,7 @@ function Icon({ name, size = 20 }: { name: IconName; size?: number }) {
     'aria-hidden': true as const,
   };
 
-  const paths: Record<IconName, ReactNode> = {
+  const paths: Record<IconName, React.ReactNode> = {
     mail: (
       <>
         <rect x="2.5" y="4.5" width="19" height="15" rx="2.2" fill="currentColor" stroke="none" />
@@ -48,22 +48,27 @@ function Icon({ name, size = 20 }: { name: IconName; size?: number }) {
       </>
     ),
     phone: (
-      <path d="M7 2.8 4.5 4c-1.4.7-1.8 2.4-1.2 4 2.5 6.2 6.5 10.2 12.7 12.7 1.6.6 3.3.2 4-1.2l1.2-2.5-5-3-1.7 2c-2.5-1-4.5-3-5.5-5.5l2-1.7-3-5Z" fill="currentColor" stroke="none" />
+      <path
+        d="M7 2.8 4.5 4c-1.4.7-1.8 2.4-1.2 4 2.5 6.2 6.5 10.2 12.7 12.7 1.6.6 3.3.2 4-1.2l1.2-2.5-5-3-1.7 2c-2.5-1-4.5-3-5.5-5.5l2-1.7-3-5Z"
+        fill="currentColor"
+        stroke="none"
+      />
     ),
     user: (
       <>
-        <circle cx="12" cy="7.5" r="4.5" fill="currentColor" stroke="none" />
-        <path d="M3.5 21c.5-4.5 3.8-7 8.5-7s8 2.5 8.5 7" fill="currentColor" stroke="none" />
+        <path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9Z" fill="currentColor" stroke="none" />
+        <path d="M3 21c.4-4.2 3.8-6.5 9-6.5s8.6 2.3 9 6.5" fill="currentColor" stroke="none" />
       </>
     ),
+    check: <path d="m5 12 4.2 4.2L19.5 6" strokeWidth="3" />,
   };
 
-  return <svg {...props}>{paths[name]}</svg>;
+  return <svg {...common}>{paths[name]}</svg>;
 }
 
 function GoogleMark() {
   return (
-    <svg width="22" height="22" viewBox="0 0 48 48" aria-hidden="true">
+    <svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true">
       <path fill="#FFC107" d="M43.6 24.5c0-1.4-.1-2.8-.4-4.1H24v7.8h11a9.4 9.4 0 0 1-4.1 6.2v5h6.6c3.9-3.6 6.1-8.8 6.1-14.9Z" />
       <path fill="#FF3D00" d="M24 44c5.5 0 10.1-1.8 13.5-4.9l-6.6-5c-1.8 1.2-4.1 1.9-6.9 1.9-5.3 0-9.8-3.6-11.4-8.4H5.8v5.2A20 20 0 0 0 24 44Z" />
       <path fill="#4CAF50" d="M12.6 27.6a12 12 0 0 1 0-7.2v-5.2H5.8a20 20 0 0 0 0 17.6l6.8-5.2Z" />
@@ -74,225 +79,314 @@ function GoogleMark() {
 
 function Brand() {
   return (
-    <div className="auth-brand" aria-label="ParkEasy">
-      <Image src="/images/auth/pin-mark.png" alt="" width={79} height={97} className="auth-brand-pin" />
+    <div className="brand">
+      <img src="/images/auth/pin-mark.png" alt="" className="brand-pin" />
       <div>
-        <div className="auth-brand-name">ParkEasy</div>
-        <div className="auth-brand-tag">Find · Book · Rent</div>
+        <div className="brand-name">ParkEasy</div>
+        <div className="brand-tag">Find · Book · Rent</div>
       </div>
     </div>
   );
 }
 
-function AuthFrame({ children, signup = false }: { children: ReactNode; signup?: boolean }) {
+function Hero({ signup = false }: { signup?: boolean }) {
   return (
-    <main className="auth-page">
-      <div className="desktop-auth-art" aria-hidden="true">
-        <Brand />
-        <Image src={signup ? '/images/auth/signup-hero.png' : '/images/auth/login-hero.png'} alt="" width={518} height={140} />
-      </div>
-      <section className={`auth-card ${signup ? 'signup-card' : 'login-card'}`}>
-        <svg className="corner-art" viewBox="0 0 220 130" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M0 0H220C151 10 83 25 27 75C16 85 8 95 0 107Z" fill="#108642" />
-          <path d="M0 0H220C148 12 78 31 27 83C17 93 8 104 0 118V0Z" fill="#20A64E" opacity=".18" />
-        </svg>
-        <Image className="top-leaves" src="/images/auth/top-leaves.png" alt="" width={112} height={150} />
-        <div className="mobile-brand"><Brand /></div>
-        {children}
-        <div className="bottom-waves" aria-hidden="true">
-          <span className="wave-left" />
-          <span className="wave-right" />
-          <span className="wave-leaf leaf-one" />
-          <span className="wave-leaf leaf-two" />
-        </div>
-      </section>
-    </main>
+    <div className={`auth-hero ${signup ? 'signup-hero' : 'login-hero'}`}>
+      <img
+        src={signup ? '/images/auth/signup-hero.png' : '/images/auth/login-hero.png'}
+        alt=""
+      />
+    </div>
   );
 }
 
-export function Login() {
+export function LoginCard() {
   const router = useRouter();
-  const supabase = createClient();
+
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [showPassword, setShowPassword] = useState(false);
+  const [show, setShow] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
   const [generalError, setGeneralError] = useState('');
 
-  const emailError = submitted && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-  const passwordError = submitted && password.length < 8;
+  const emailBad = submitted && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  const passBad = submitted && password.length < 8;
 
-  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
+  async function handleLogin(e: React.FormEvent) {
+    e.preventDefault();
     setSubmitted(true);
     setGeneralError('');
+
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || password.length < 8) return;
 
     setLoading(true);
-    const { error } = await supabase.auth.signInWithPassword({ email, password });
-    setLoading(false);
-    if (error) {
-      setGeneralError(error.message);
-      return;
+    try {
+      const supabase = createClient();
+      const { error } = await supabase.auth.signInWithPassword({ email, password });
+      if (error) {
+        setGeneralError(error.message);
+        return;
+      }
+      router.push('/');
+      router.refresh();
+    } catch (err: unknown) {
+      setGeneralError(err instanceof Error ? err.message : 'Login failed. Please try again.');
+    } finally {
+      setLoading(false);
     }
-    router.push('/');
-    router.refresh();
   }
 
   return (
-    <AuthFrame>
-      <Image
-        className="auth-hero"
-        src="/images/auth/login-hero.png"
-        alt=""
-        width={518}
-        height={140}
-      />
+    <section className="auth-card login-card">
+      <div className="corner-wave" />
+      <img className="top-leaves" src="/images/auth/top-leaves.png" alt="" />
+
+      <Brand />
+      <Hero />
+
       <h1>Welcome back</h1>
       <p className="auth-subtitle">Log in to your account</p>
 
-      <form className="auth-form" onSubmit={handleSubmit} noValidate>
-        <div className="field-group">
-          <label className="auth-field">
-            <Icon name="mail" />
-            <input type="email" placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)} aria-label="Email" />
-          </label>
-          {emailError && <p className="field-error">Enter a valid email address.</p>}
+      <form className="auth-form" onSubmit={handleLogin} noValidate>
+        <label className="field">
+          <Icon name="mail" />
+          <input
+            type="email"
+            placeholder="Email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            aria-label="Email"
+          />
+        </label>
+        {emailBad && <p className="error">Enter a valid email address.</p>}
+
+        <label className="field">
+          <Icon name="lock" />
+          <input
+            type={show ? 'text' : 'password'}
+            placeholder="Password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            aria-label="Password"
+          />
+          <button
+            className="eye"
+            type="button"
+            onClick={() => setShow(!show)}
+            aria-label={show ? 'Hide password' : 'Show password'}
+          >
+            <Icon name={show ? 'eye' : 'eyeOff'} size={20} />
+          </button>
+        </label>
+        {passBad && <p className="error">Password must be at least 8 characters.</p>}
+
+        <div className="forgot-row">
+          <Link href="/forgot-password">Forgot password?</Link>
         </div>
 
-        <div className="field-group">
-          <label className="auth-field">
-            <Icon name="lock" />
-            <input type={showPassword ? 'text' : 'password'} placeholder="Password" value={password} onChange={(e) => setPassword(e.target.value)} aria-label="Password" />
-            <button type="button" className="password-toggle" onClick={() => setShowPassword((value) => !value)} aria-label={showPassword ? 'Hide password' : 'Show password'}>
-              <Icon name={showPassword ? 'eye' : 'eyeOff'} size={20} />
-            </button>
-          </label>
-          {passwordError && <p className="field-error">Password must be at least 8 characters.</p>}
+        {generalError && <p className="error">{generalError}</p>}
+
+        <button className="primary" type="submit" disabled={loading}>
+          {loading ? 'Logging in...' : 'Login'}
+        </button>
+
+        <div className="or-divider">
+          <span />
+          or continue with
+          <span />
         </div>
 
-        <div className="forgot-row"><a href="/forgot-password">Forgot password?</a></div>
-        {generalError && <p className="auth-general-error">{generalError}</p>}
-        <button className="auth-primary" type="submit" disabled={loading}>{loading ? 'Logging in...' : 'Login'}</button>
-
-        <div className="or-divider"><span />or continue with<span /></div>
-        <button className="google-button" type="button"><GoogleMark />Continue with Google</button>
+        <button className="google-btn" type="button">
+          <GoogleMark />
+          Continue with Google
+        </button>
       </form>
 
-      <p className="auth-switch">New here? <a href="/signup">Sign up</a></p>
-    </AuthFrame>
+      <p className="auth-switch">
+        New here? <Link href="/signup">Sign up</Link>
+      </p>
+
+      <div className="bottom-waves" />
+    </section>
   );
 }
 
-export function Signup() {
+export function SignupCard() {
   const router = useRouter();
-  const supabase = createClient();
-  const [fullName, setFullName] = useState('');
+
+  const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
   const [password, setPassword] = useState('');
-  const [showPassword, setShowPassword] = useState(false);
-  const [terms, setTerms] = useState(false);
-  const [submitted, setSubmitted] = useState(false);
+  const [show, setShow] = useState(false);
+  const [agree, setAgree] = useState(false);
+  const [attempt, setAttempt] = useState(false);
   const [loading, setLoading] = useState(false);
   const [generalError, setGeneralError] = useState('');
-  const [successMessage, setSuccessMessage] = useState('');
+  const [successMsg, setSuccessMsg] = useState('');
 
-  const nameError = submitted && fullName.trim().length < 2;
-  const emailError = submitted && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-  const phoneError = submitted && !/^\d{10}$/.test(phone);
-  const passwordError = submitted && password.length < 8;
+  const errors = {
+    name: attempt && name.trim().length < 2,
+    email: attempt && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email),
+    phone: attempt && !/^\d{10}$/.test(phone),
+    password: attempt && password.length < 8,
+  };
 
-  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    setSubmitted(true);
+  async function handleSignup(e: React.FormEvent) {
+    e.preventDefault();
+    setAttempt(true);
     setGeneralError('');
-    setSuccessMessage('');
+    setSuccessMsg('');
 
     const valid =
-      fullName.trim().length >= 2 &&
+      name.trim().length >= 2 &&
       /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) &&
       /^\d{10}$/.test(phone) &&
       password.length >= 8 &&
-      terms;
+      agree;
+
     if (!valid) return;
 
     setLoading(true);
-    const { data, error } = await supabase.auth.signUp({
-      email,
-      password,
-      options: { data: { full_name: fullName.trim(), phone: `+91${phone}` } },
-    });
-    setLoading(false);
+    try {
+      const supabase = createClient();
+      const { data, error } = await supabase.auth.signUp({
+        email,
+        password,
+        options: {
+          data: {
+            full_name: name.trim(),
+            phone: `+91${phone}`,
+          },
+        },
+      });
 
-    if (error) {
-      setGeneralError(error.message);
-      return;
-    }
-    if (data.session) {
-      router.push('/');
-      router.refresh();
-    } else {
-      setSuccessMessage('Account created. Please check your email.');
+      if (error) {
+        setGeneralError(error.message);
+        return;
+      }
+
+      if (data.session) {
+        router.push('/');
+        router.refresh();
+      } else {
+        setSuccessMsg('Account created. Please check your email.');
+      }
+    } catch (err: unknown) {
+      setGeneralError(err instanceof Error ? err.message : 'Signup failed. Please try again.');
+    } finally {
+      setLoading(false);
     }
   }
 
   return (
-    <AuthFrame signup>
-      <Image className="auth-hero signup-hero" src="/images/auth/signup-hero.png" alt="" width={514} height={140} />
+    <section className="auth-card signup-card">
+      <div className="corner-wave" />
+      <img className="top-leaves" src="/images/auth/top-leaves.png" alt="" />
+
+      <Brand />
+      <Hero signup />
+
       <h1>Create your account</h1>
       <p className="auth-subtitle">Join ParkEasy today</p>
 
-      <form className="auth-form signup-form" onSubmit={handleSubmit} noValidate>
-        <div className="field-group">
-          <label className="auth-field">
-            <Icon name="user" />
-            <input type="text" placeholder="Full name" value={fullName} onChange={(e) => setFullName(e.target.value)} aria-label="Full name" />
-          </label>
-          {nameError && <p className="field-error">Enter your full name.</p>}
-        </div>
+      <form className="auth-form" onSubmit={handleSignup} noValidate>
+        <label className="field">
+          <Icon name="user" />
+          <input
+            placeholder="Full name"
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            aria-label="Full name"
+          />
+        </label>
+        {errors.name && <p className="error">Enter your full name.</p>}
 
-        <div className="field-group">
-          <label className="auth-field">
-            <Icon name="mail" />
-            <input type="email" placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)} aria-label="Email" />
-          </label>
-          {emailError && <p className="field-error">Enter a valid email address.</p>}
-        </div>
+        <label className="field">
+          <Icon name="mail" />
+          <input
+            type="email"
+            placeholder="Email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            aria-label="Email"
+          />
+        </label>
+        {errors.email && <p className="error">Enter a valid email address.</p>}
 
-        <div className="field-group">
-          <label className="auth-field phone-field">
-            <Icon name="phone" />
-            <span className="phone-prefix">+91</span>
-            <input type="tel" inputMode="numeric" maxLength={10} placeholder="Phone" value={phone} onChange={(e) => setPhone(e.target.value.replace(/\D/g, '').slice(0, 10))} aria-label="Phone number" />
-          </label>
-          {phoneError && <p className="field-error">Enter a 10-digit phone number.</p>}
-        </div>
+        <label className="field">
+          <Icon name="phone" />
+          <span className="prefix">+91</span>
+          <input
+            className="phone-input"
+            type="tel"
+            inputMode="numeric"
+            maxLength={10}
+            placeholder="Phone"
+            value={phone}
+            onChange={(e) => setPhone(e.target.value.replace(/\D/g, '').slice(0, 10))}
+            aria-label="Phone number"
+          />
+        </label>
+        {errors.phone && <p className="error">Enter a 10-digit phone number.</p>}
 
-        <div className="field-group">
-          <label className="auth-field">
-            <Icon name="lock" />
-            <input type={showPassword ? 'text' : 'password'} placeholder="Password" value={password} onChange={(e) => setPassword(e.target.value)} aria-label="Password" />
-            <button type="button" className="password-toggle" onClick={() => setShowPassword((value) => !value)} aria-label={showPassword ? 'Hide password' : 'Show password'}>
-              <Icon name={showPassword ? 'eye' : 'eyeOff'} size={20} />
-            </button>
-          </label>
-          {passwordError ? <p className="field-error">Use at least 8 characters.</p> : <p className="password-hint">At least 8 characters</p>}
-        </div>
+        <label className="field">
+          <Icon name="lock" />
+          <input
+            type={show ? 'text' : 'password'}
+            placeholder="Password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            aria-label="Password"
+          />
+          <button
+            className="eye"
+            type="button"
+            onClick={() => setShow(!show)}
+            aria-label={show ? 'Hide password' : 'Show password'}
+          >
+            <Icon name={show ? 'eye' : 'eyeOff'} size={20} />
+          </button>
+        </label>
+        {errors.password && (
+          <p className="error">At least 8 characters</p>
+        )}
 
-        <label className="terms-row">
-          <input type="checkbox" checked={terms} onChange={(e) => setTerms(e.target.checked)} />
-          <span className="terms-box" aria-hidden="true">{terms ? '✓' : ''}</span>
-          <span>I agree to the <a href="/terms">Terms</a> and <a href="/privacy">Privacy Policy</a></span>
+        <label className="terms">
+          <input
+            type="checkbox"
+            checked={agree}
+            onChange={(e) => setAgree(e.target.checked)}
+          />
+          <span className="custom-check">
+            <Icon name="check" size={15} />
+          </span>
+          <span>
+            I agree to the <Link href="/terms">Terms</Link> and{' '}
+            <Link href="/privacy">Privacy Policy</Link>
+          </span>
         </label>
 
-        {generalError && <p className="auth-general-error">{generalError}</p>}
-        {successMessage && <p className="auth-success">{successMessage}</p>}
-        <button className="auth-primary signup-primary" type="submit" disabled={!terms || loading}>{loading ? 'Creating account...' : 'Sign up'}</button>
+        {generalError && <p className="error">{generalError}</p>}
+        {successMsg && (
+          <p className="error" style={{ color: '#0F6B35' }}>
+            {successMsg}
+          </p>
+        )}
+
+        <button className="primary" type="submit" disabled={!agree || loading}>
+          {loading ? 'Creating account...' : 'Sign up'}
+        </button>
       </form>
 
-      <p className="auth-switch signup-switch"><span />Already have an account? <a href="/login">Login</a><span /></p>
-    </AuthFrame>
+      <p className="auth-switch">
+        Already have an account? <Link href="/login">Login</Link>
+      </p>
+
+      <div className="bottom-waves" />
+    </section>
   );
 }
+
+export default LoginCard;
