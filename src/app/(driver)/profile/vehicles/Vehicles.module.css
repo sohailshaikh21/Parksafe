@@ -1,0 +1,463 @@
+.pageShell {
+  box-sizing: border-box;
+  width: 100%;
+  height: 100dvh;
+  min-height: 100dvh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 16px;
+  background: radial-gradient(ellipse at 50% 45%, #f7fff8 0%, #e9f8ee 68%, #e2f7e8 100%);
+  color: #0b3552;
+}
+
+.phoneFrame {
+  box-sizing: border-box;
+  width: min(100%, 795px);
+  height: min(860px, calc(100dvh - 16px));
+  max-height: calc(100dvh - 16px);
+  min-height: 0;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #fff;
+  border: 5px solid #16b96b;
+  border-radius: 58px;
+  box-shadow: 0 8px 26px #0d8b463f, inset 0 0 0 2px #0e914b21;
+  padding: 18px 16px 0;
+}
+
+.content {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding-bottom: 8px;
+  scrollbar-width: none;
+  display: flex;
+  flex-direction: column;
+}
+.content::-webkit-scrollbar {
+  display: none;
+}
+
+.topbar {
+  height: 92px;
+  flex: 0 0 auto;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 18px;
+  padding: 0 20px 0 25px;
+}
+
+.backButton {
+  border: 0;
+  background: transparent;
+  color: #0b3552;
+  padding: 12px 0;
+  cursor: pointer;
+  outline: none;
+}
+.backButton:focus-visible {
+  outline: 2px solid #16b96b;
+  border-radius: 8px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #087b3c;
+  font-size: 42px;
+  font-weight: 800;
+  letter-spacing: -1.7px;
+  line-height: 1;
+}
+
+.brandPin {
+  width: 58px;
+  height: 72px;
+  object-fit: contain;
+}
+
+.heading {
+  padding: 5px 25px 24px;
+  flex: 0 0 auto;
+}
+.heading h1 {
+  margin: 0 0 8px;
+  font-size: 48px;
+  line-height: 1.12;
+  font-weight: 800;
+  letter-spacing: -1.5px;
+  color: #0b3552;
+}
+.heading p {
+  margin: 0;
+  font-size: 26px;
+  color: #52677a;
+}
+
+.listSection {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 0 8px;
+  margin-bottom: 19px;
+  flex: 0 0 auto;
+}
+.note {
+  margin: 0;
+  font-size: 26px;
+  color: #52677a;
+  text-align: center;
+}
+
+.vehicleCard {
+  min-height: 116px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 13px;
+  background: #edf7ff;
+  border-radius: 25px;
+  border: 1.5px solid #e7eceb;
+}
+.vehicleImage {
+  width: 155px;
+  height: 88px;
+  flex: none;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+.vehicleInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  flex: 1;
+}
+.vehicleInfo strong {
+  font-size: 29px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.vehicleInfo span {
+  font-size: 25px;
+}
+.vehicleDivider {
+  width: 1.5px;
+  height: 68px;
+  flex: none;
+  background: #9bb8c7;
+}
+
+.deleteButton {
+  height: 74px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 22px;
+  border: 2px solid #dc3038;
+  border-radius: 42px;
+  background: #fff;
+  color: #dc3038;
+  font-size: 24px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.deleteButton:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+/* Form card fills remaining height down to bottom nav — no mid-page blank gap */
+.addSection {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  margin: 0 8px 19px;
+  border: 1.5px solid #e7eceb;
+  border-radius: 29px;
+  padding: 18px 25px 24px;
+  box-shadow: 0 1px 4px #0835520d;
+}
+
+.sectionTitle {
+  height: 76px;
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  font-size: 34px;
+  font-weight: 700;
+}
+
+.fieldLabel {
+  display: block;
+  margin: 16px 0 8px;
+  font-size: 24px;
+  font-weight: 600;
+  color: #52677a;
+  flex: 0 0 auto;
+}
+
+.input {
+  box-sizing: border-box;
+  width: 100%;
+  height: 80px;
+  flex: 0 0 auto;
+  border: 1.5px solid #d3dfe0;
+  border-radius: 22px;
+  padding: 0 22px;
+  font: inherit;
+  font-size: 30px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #0b3552;
+  background: #fff;
+  outline: none;
+}
+.input:focus {
+  border-color: #16b96b;
+  box-shadow: 0 0 0 3px #16b96b2e;
+}
+
+.typeGroup {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  flex: 0 0 auto;
+}
+.typeOption {
+  height: 78px;
+  border: 2px solid #d3dfe0;
+  border-radius: 42px;
+  background: #fff;
+  color: #0b3552;
+  font: inherit;
+  font-size: 24px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.typeSelected {
+  border-color: #159750;
+  background: #e7fbed;
+  color: #168a4a;
+}
+
+.error {
+  margin: 12px 4px 0;
+  color: #dc3038;
+  font-size: 22px;
+}
+
+.addButton {
+  width: 100%;
+  height: 86px;
+  margin-top: auto; /* pins green CTA cleanly to bottom of form card */
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  border: 0;
+  border-radius: 42px;
+  background: linear-gradient(135deg, #18c66b, #008b43);
+  color: #fff;
+  font: inherit;
+  font-size: 28px;
+  font-weight: 700;
+  box-shadow: 0 4px 8px #00783726;
+  cursor: pointer;
+}
+.addButton:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.bottomNav {
+  position: relative;
+  z-index: 2;
+  flex: 0 0 auto;
+  min-height: 132px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  align-items: stretch;
+  background: #fffffffA;
+  border-top: 1px solid #e9efed;
+  padding: 7px 9px 0;
+}
+
+.navItem {
+  border: 0;
+  background: transparent;
+  color: #0b3552;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  font-size: 22px;
+  font-weight: 500;
+  border-radius: 34px;
+  padding: 8px 4px;
+  position: relative;
+  z-index: 2;
+  cursor: pointer;
+}
+
+.navIconWrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 49px;
+}
+
+.selected {
+  background: linear-gradient(145deg, #20c96c, #00954a);
+  color: #fff;
+}
+
+.notificationDot {
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  background: #e52b37;
+  border-radius: 50%;
+  right: -2px;
+  top: 0;
+  border: 1px solid #fff;
+}
+
+.bottomWave {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 53px;
+  background: linear-gradient(170deg, transparent 0 28%, #d7f7df 29% 58%, #b8efca 59% 100%);
+  clip-path: polygon(0 25%, 18% 48%, 35% 65%, 54% 43%, 73% 57%, 100% 20%, 100% 100%, 0 100%);
+}
+
+/* ===== Exact Profile.module.css height & zoom rules ===== */
+@media (min-width: 640px) and (max-height: 840px) {
+  .phoneFrame {
+    height: 1442px; /* exact Profile unzoomed frame height */
+    max-height: none;
+    flex: 0 0 auto;
+    padding: 18px 16px 0;
+  }
+  .content {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    padding-bottom: 8px;
+  }
+  .bottomNav {
+    min-height: 0;
+    height: 132px;
+  }
+}
+
+@media (min-width: 640px) and (max-height: 680px) {
+  .phoneFrame { zoom: 0.42; }
+}
+@media (min-width: 640px) and (min-height: 681px) and (max-height: 720px) {
+  .phoneFrame { zoom: 0.45; }
+}
+@media (min-width: 640px) and (min-height: 721px) and (max-height: 760px) {
+  .phoneFrame { zoom: 0.48; }
+}
+@media (min-width: 640px) and (min-height: 761px) and (max-height: 780px) {
+  .phoneFrame { zoom: 0.5; }
+}
+@media (min-width: 640px) and (min-height: 781px) and (max-height: 800px) {
+  .phoneFrame { zoom: 0.52; }
+}
+@media (min-width: 640px) and (min-height: 801px) and (max-height: 820px) {
+  .phoneFrame { zoom: 0.53; }
+}
+@media (min-width: 640px) and (min-height: 821px) and (max-height: 840px) {
+  .phoneFrame { zoom: 0.55; }
+}
+
+/* ===== Mobile full-screen app (exact Profile mobile rules) ===== */
+@media (max-width: 639px) {
+  .pageShell {
+    height: 100svh;
+    min-height: 100svh;
+    padding: 0;
+    align-items: stretch;
+  }
+  .phoneFrame {
+    width: 100%;
+    height: 100svh;
+    min-height: 0;
+    max-height: 100svh;
+    border-width: 3px;
+    border-radius: 0;
+    padding: 12px 10px 0;
+  }
+  .content {
+    overflow-y: auto;
+    padding-bottom: 8px;
+  }
+  .topbar {
+    height: 67px;
+    padding: 0 12px;
+    gap: 8px;
+  }
+  .backButton { padding: 8px 0; }
+  .backButton svg { width: 34px; height: 34px; }
+  .brand { font-size: 29px; gap: 6px; }
+  .brandPin { width: 43px; height: 54px; }
+  .heading { padding: 4px 8px 14px; }
+  .heading h1 { font-size: 27px; margin-bottom: 4px; letter-spacing: -0.7px; }
+  .heading p { font-size: 14px; }
+  .listSection { padding: 0 2px; gap: 8px; margin-bottom: 12px; }
+  .note { font-size: 14px; }
+  .vehicleCard { min-height: 76px; gap: 7px; padding: 5px 6px; border-radius: 16px; }
+  .vehicleImage { width: 86px; height: 61px; }
+  .vehicleInfo { gap: 1px; }
+  .vehicleInfo strong { font-size: 15px; }
+  .vehicleInfo span { font-size: 14px; }
+  .vehicleDivider { height: 48px; }
+  .deleteButton { height: 44px; padding: 0 10px; gap: 4px; font-size: 13px; border-width: 1.5px; }
+  .deleteButton svg { width: 20px; height: 20px; }
+  .addSection {
+    flex: 1 1 auto;
+    margin: 0 2px 12px;
+    border-radius: 19px;
+    padding: 8px 12px 14px;
+  }
+  .sectionTitle { height: 48px; gap: 13px; font-size: 21px; }
+  .sectionTitle svg { width: 37px; height: 37px; }
+  .fieldLabel { font-size: 13px; margin: 8px 0 5px; }
+  .input { height: 48px; border-radius: 14px; padding: 0 14px; font-size: 17px; }
+  .typeGroup { gap: 7px; }
+  .typeOption { height: 44px; font-size: 13px; border-width: 1.5px; border-radius: 26px; }
+  .error { font-size: 13px; margin-top: 8px; }
+  .addButton { height: 52px; margin-top: auto; font-size: 17px; gap: 8px; }
+  .addButton svg { width: 23px; height: 23px; }
+  .bottomNav { min-height: 91px; height: 91px; padding: 4px 5px 0; }
+  .navItem { font-size: 13px; gap: 2px; border-radius: 23px; }
+  .navIconWrap { height: 34px; }
+  .navIconWrap svg { width: 30px; height: 30px; }
+  .bottomWave { height: 33px; }
+}
+
+@media (max-width: 360px) {
+  .vehicleImage { width: 70px; }
+  .vehicleInfo strong { font-size: 13px; }
+  .deleteButton { padding: 0 6px; font-size: 11px; }
+  .typeOption { font-size: 11px; }
+}
