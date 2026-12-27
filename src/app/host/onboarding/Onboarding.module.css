@@ -1,0 +1,429 @@
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap");
+
+.page {
+  box-sizing: border-box;
+  width: 100%;
+  height: 100dvh;
+  min-height: 100dvh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  padding: 8px 16px;
+  background: radial-gradient(ellipse at 50% 45%, #f7fff8 0%, #e9f8ee 68%, #e2f7e8 100%);
+  color: #0b3158;
+  font-family: "Plus Jakarta Sans", Arial, sans-serif;
+}
+
+.device {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: min(100%, 795px);
+  height: min(860px, calc(100dvh - 16px));
+  max-height: calc(100dvh - 16px);
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 18px 16px 0;
+  background: #fff;
+  border: 5px solid #16b96b;
+  border-radius: 58px;
+  box-shadow: 0 8px 26px #0d8b463f, inset 0 0 0 2px #0e914b21;
+}
+
+.content {
+  min-height: 0;
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding-bottom: 78px;
+  scrollbar-width: none;
+}
+
+.content::-webkit-scrollbar { display: none; }
+
+.topbar {
+  position: relative;
+  z-index: 1;
+  height: 70px;
+  display: flex;
+  align-items: center;
+}
+
+.back {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  padding: 3px;
+  background: none;
+  color: #0b3158;
+  cursor: pointer;
+}
+
+.back svg { width: 34px; height: 34px; }
+
+.brand {
+  position: absolute;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #087b3c;
+  font-size: 42px;
+  font-weight: 800;
+  letter-spacing: -1.7px;
+  line-height: 1;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.brandPin {
+  width: 58px;
+  height: 72px;
+  object-fit: contain;
+}
+
+.stepper {
+  height: 104px;
+  margin: 6px 8px 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.stepWrap { display: contents; }
+
+.step {
+  z-index: 1;
+  width: 82px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: #5c6a80;
+}
+
+.step span {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #929eaf;
+  color: #fff;
+  font-size: 21px;
+  font-weight: 800;
+}
+
+.step span svg { width: 25px; height: 25px; }
+.step b { font-size: 18px; white-space: nowrap; }
+.active, .complete { color: #07804b; }
+.active span, .complete span { background: #078b50; }
+
+.line {
+  height: 5px;
+  flex: 1;
+  margin: 18px -4px 0;
+  background: #aeb9c8;
+}
+
+.done { background: #078b50; }
+
+.device h1 {
+  margin: 8px 0 2px;
+  color: #0b3158;
+  font-size: 42px;
+  font-weight: 800;
+  letter-spacing: -1.5px;
+  line-height: 1.15;
+  text-align: center;
+}
+
+.subtitle {
+  margin: 0;
+  color: #0b3158;
+  font-size: 21px;
+  line-height: 1.35;
+  text-align: center;
+}
+
+.detailsPanel {
+  margin-top: 22px;
+  padding: 17px 15px 13px;
+  border: 1.5px solid #e0e6e8;
+  border-radius: 18px;
+  box-shadow: 0 1px 4px #0a37500d;
+}
+
+.fieldRow {
+  min-height: 78px;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.fieldRow:last-child { margin-bottom: 0; }
+.fieldRow > svg { width: 42px; height: 42px; flex: none; margin: 8px 7px; color: #0b3158; }
+.field { min-width: 0; flex: 1; display: block; }
+.field > b, .upiLabel { display: block; margin: 0 0 4px; font-size: 19px; font-weight: 700; line-height: 1.35; }
+.field em, .upiLabel em { color: #e33445; font-style: normal; }
+
+.field input, .field select {
+  width: 100%;
+  height: 50px;
+  padding: 0 13px;
+  border: 2px solid #cbd4da;
+  border-radius: 13px;
+  outline: none;
+  background: #fff;
+  color: #123b60;
+  font-size: 18px;
+}
+
+.field input:focus, .field select:focus, .phoneInput:focus-within, .upiInput:focus-within, .idType:focus {
+  border-color: #13965b;
+  box-shadow: 0 0 0 3px #16a34a1a;
+}
+
+.phoneInput {
+  height: 50px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
+  border: 2px solid #cbd4da;
+  border-radius: 13px;
+  background: #fff;
+}
+
+.phoneInput strong { padding-right: 9px; border-right: 1px solid #cbd4da; color: #123b60; font-size: 17px; }
+.phoneInput input { height: 100%; min-width: 0; padding: 0; border: 0; box-shadow: none; }
+.phoneInput input:focus { border: 0; box-shadow: none; }
+
+.radioLine { min-height: 44px; display: flex; align-items: center; gap: 28px; }
+.radioLine label { position: relative; min-height: 44px; display: flex; align-items: center; gap: 9px; color: #123b60; font-size: 18px; white-space: nowrap; cursor: pointer; }
+.radioLine input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.radioLine label > span { position: relative; width: 25px; height: 25px; border: 3px solid #778597; border-radius: 50%; }
+.radioLine input:checked + span { border-color: #098653; }
+.radioLine input:checked + span::after { content: ""; position: absolute; inset: 4px; border-radius: 50%; background: #098653; }
+.radioLine input:focus-visible + span { outline: 3px solid #16a34a55; }
+
+.citySelect { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 24 24' fill='none' stroke='%23092f5b' stroke-width='3'%3E%3Cpath d='m5 9 7 7 7-7'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; }
+
+.parkingHint, .privacy {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-radius: 13px;
+  background: #e8f4ff;
+  color: #0b3158;
+}
+
+.parkingHint { margin: 0 0 10px 60px; padding: 9px 12px; font-size: 13px; line-height: 1.35; }
+.infoIcon { width: 26px; height: 26px; flex: none; color: #1766a2; }
+
+.primary {
+  width: 100%;
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  border: 0;
+  border-radius: 42px;
+  background: linear-gradient(105deg, #13b957, #008c4b);
+  box-shadow: 0 5px 9px #0084421f;
+  color: #fff;
+  font-size: 22px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.primary span { font-size: 30px; font-weight: 500; }
+.primary:disabled { cursor: wait; opacity: .65; }
+.next { margin-top: 18px; }
+
+.uploadBox {
+  min-height: 125px;
+  margin: 20px 0 10px;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 2px dashed #d5dfe8;
+  border-radius: 16px;
+}
+
+.uploadIcon { width: 58px; flex: none; color: #1269b6; }
+.uploadIcon svg { width: 100%; height: 52px; fill: currentColor; }
+.uploadText { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 4px; color: #0b3158; }
+.uploadText strong { font-size: 17px; line-height: 1.2; }
+.uploadText > span { font-size: 13px; line-height: 1.35; }
+
+.idTypeLabel { display: block; margin: 14px 0 -13px; color: #0b3158; font-size: 13px; font-weight: 700; }
+.idType {
+  width: 100%;
+  min-height: 38px;
+  padding: 0 8px;
+  border: 1.5px solid #cbd4da;
+  border-radius: 9px;
+  outline: none;
+  background: #fff;
+  color: #123b60;
+  font-size: 13px;
+}
+
+.uploadButton {
+  position: relative;
+  min-width: 104px;
+  min-height: 48px;
+  padding: 0 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1.5px solid #cbddea;
+  border-radius: 16px;
+  background: #eef7ff;
+  color: #124b82;
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.uploadButton svg { width: 22px; height: 22px; }
+.uploadButton input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.uploadButton:focus-within { outline: 3px solid #16a34a55; }
+
+.kycForm .uploadBox:nth-of-type(2) { min-height: 116px; margin: 10px 0 17px; }
+.upiLabel { margin-bottom: 5px; font-size: 18px; }
+.upiInput { height: 50px; display: flex; overflow: hidden; align-items: center; border: 2px solid #cbd4da; border-radius: 13px; background: #fff; }
+.upiInput > b { width: 64px; height: 100%; display: grid; place-items: center; border-right: 1px solid #d1dce6; background: #edf6ff; color: #1268ad; font-size: 17px; font-style: italic; }
+.upiInput input { height: 100%; min-width: 0; flex: 1; padding: 0 12px; border: 0; outline: 0; color: #123b60; font-size: 16px; }
+
+.privacy { min-height: 64px; margin-top: 13px; padding: 9px 18px; gap: 15px; }
+.privacyIcon { width: 32px; height: 32px; flex: none; color: #1766a2; }
+.privacy span { font-size: 15px; line-height: 1.35; }
+
+.actions { display: flex; gap: 18px; margin-top: 15px; }
+.outline, .actions .primary { min-height: 52px; flex: 1; border-radius: 40px; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 800; }
+.outline { border: 2px solid #078b50; background: #fff; color: #07804b; cursor: pointer; }
+.actions .primary { font-size: 18px; }
+.actions .primary span { font-size: 24px; }
+
+.error { display: block; margin-top: 4px; color: #d92d3b; font-size: 12px; font-weight: 700; line-height: 1.35; }
+.chosen { overflow-wrap: anywhere; color: #07804b; font-size: 11px; }
+.success, .statusMessage { text-align: center; color: #07804b; font-size: 13px; font-weight: 700; }
+.statusMessage { margin: 10px 0 0; }
+.formError { margin: 10px 0 0; color: #b42318; font-size: 13px; line-height: 1.4; text-align: center; }
+.saveLink { display: block; min-height: 44px; margin: 2px auto 0; border: 0; background: transparent; color: #0b4f88; font-size: 14px; text-decoration: underline; cursor: pointer; }
+
+.bottomWave {
+  position: absolute;
+  z-index: -1;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 76px;
+  background: #d8f8df;
+  clip-path: polygon(0 30%, 17% 8%, 36% 48%, 55% 65%, 76% 25%, 100% 35%, 100% 100%, 0 100%);
+}
+
+.bottomWave::after {
+  position: absolute;
+  inset: 35px 0 0;
+  background: #a8edbd;
+  clip-path: polygon(0 0, 18% 28%, 37% 70%, 61% 38%, 83% 20%, 100% 45%, 100% 100%, 0 100%);
+  content: "";
+}
+
+@media (max-width: 639px) {
+  .page { height: 100svh; min-height: 100svh; padding: 0; align-items: stretch; }
+  .device { width: 100%; height: 100svh; min-height: 0; max-height: 100svh; padding: 12px 10px 0; border-width: 3px; border-radius: 0; }
+  .content { overflow-y: auto; padding-bottom: 78px; }
+  .topbar { height: 67px; padding: 0 12px; }
+  .brand { gap: 6px; font-size: 29px; }
+  .brandPin { width: 43px; height: 54px; }
+  .stepper { height: 80px; margin: 5px 0 0; }
+  .step { width: 62px; gap: 6px; }
+  .step span { width: 34px; height: 34px; font-size: 18px; }
+  .step span svg { width: 22px; height: 22px; }
+  .step b { font-size: 13px; }
+  .line { height: 4px; margin-top: 15px; }
+  .device h1 { margin-top: 3px; font-size: clamp(28px, 8vw, 34px); }
+  .subtitle { font-size: 16px; }
+  .detailsPanel { margin-top: 17px; padding: 13px 9px 10px; }
+  .fieldRow { min-height: 69px; margin-bottom: 10px; gap: 8px; }
+  .fieldRow > svg { width: 35px; height: 35px; margin: 8px 4px; }
+  .field > b, .upiLabel { font-size: 16px; }
+  .field input, .field select, .phoneInput { height: 44px; font-size: 16px; }
+  .phoneInput strong { font-size: 15px; }
+  .radioLine { gap: 15px; }
+  .radioLine label { gap: 6px; font-size: 15px; }
+  .radioLine label > span { width: 23px; height: 23px; }
+  .parkingHint { margin: 0 0 8px 47px; padding: 7px 9px; font-size: 11px; }
+  .next { margin-top: 14px; }
+  .primary { min-height: 50px; font-size: 20px; }
+  .uploadBox { min-height: 110px; margin-top: 16px; padding: 8px; gap: 7px; }
+  .uploadIcon { width: 42px; }
+  .uploadIcon svg { height: 44px; }
+  .uploadText strong { font-size: 13px; }
+  .uploadText > span { font-size: 10px; }
+  .uploadButton { min-width: 76px; min-height: 44px; padding: 0 5px; font-size: 12px; }
+  .uploadButton svg { width: 19px; height: 19px; }
+  .idTypeLabel { margin-top: 12px; font-size: 12px; }
+  .idType { min-height: 35px; font-size: 12px; }
+  .kycForm .uploadBox:nth-of-type(2) { min-height: 106px; }
+  .upiInput { height: 44px; }
+  .upiInput > b { width: 55px; font-size: 14px; }
+  .upiInput input { font-size: 14px; }
+  .privacy { min-height: 58px; padding: 7px 11px; gap: 10px; }
+  .privacyIcon { width: 28px; height: 28px; }
+  .privacy span { font-size: 12px; }
+  .actions { gap: 10px; }
+  .outline, .actions .primary { min-height: 48px; font-size: 16px; }
+  .actions .primary { font-size: 16px; }
+  .actions .primary span { font-size: 22px; }
+  .saveLink { font-size: 13px; }
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  .device { padding-right: 22px; padding-left: 22px; }
+}
+
+@media (min-width: 640px) and (max-height: 840px) {
+  .device { height: max-content; max-height: none; flex: 0 0 auto; padding: 18px 16px 0; }
+  .content { flex: 0 0 auto; min-height: auto; overflow: visible; padding-bottom: 78px; }
+}
+
+@media (min-width: 640px) and (max-height: 680px) {
+  .device { zoom: 0.42; }
+}
+
+@media (min-width: 640px) and (min-height: 681px) and (max-height: 720px) {
+  .device { zoom: 0.45; }
+}
+
+@media (min-width: 640px) and (min-height: 721px) and (max-height: 760px) {
+  .device { zoom: 0.48; }
+}
+
+@media (min-width: 640px) and (min-height: 761px) and (max-height: 780px) {
+  .device { zoom: 0.5; }
+}
+
+@media (min-width: 640px) and (min-height: 781px) and (max-height: 800px) {
+  .device { zoom: 0.52; }
+}
+
+@media (min-width: 640px) and (min-height: 801px) and (max-height: 820px) {
+  .device { zoom: 0.53; }
+}
+
+@media (min-width: 640px) and (min-height: 821px) and (max-height: 840px) {
+  .device { zoom: 0.55; }
+}
