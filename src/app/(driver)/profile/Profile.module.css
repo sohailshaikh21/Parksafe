@@ -1,3 +1,5 @@
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap");
+
 .pageShell {
   box-sizing: border-box;
   width: 100%;
@@ -9,7 +11,8 @@
   justify-content: center;
   padding: 8px 16px;
   background: radial-gradient(ellipse at 50% 45%, #f7fff8 0%, #e9f8ee 68%, #e2f7e8 100%);
-  color: #0b3552;
+  color: #17365d;
+  font-family: "Plus Jakarta Sans", Arial, sans-serif;
 }
 
 .phoneFrame {
@@ -23,7 +26,7 @@
   flex-direction: column;
   overflow: hidden;
   background: #fff;
-  border: 5px solid #16b96b;
+  border: 5px solid #0dbb68;
   border-radius: 58px;
   box-shadow: 0 8px 26px #0d8b463f, inset 0 0 0 2px #0e914b21;
   padding: 18px 16px 0;
@@ -42,9 +45,9 @@
 }
 
 .topbar {
-  height: 92px;
+  height: 110px;
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
   padding: 0 20px 0 25px;
 }
@@ -53,23 +56,23 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  color: #087b3c;
-  font-size: 42px;
+  color: #168b58;
+  font-size: 50px;
   font-weight: 800;
   letter-spacing: -1.7px;
   line-height: 1;
 }
 
 .brandPin {
-  width: 58px;
-  height: 72px;
+  width: 78px;
+  height: 94px;
   object-fit: contain;
 }
 
 .settingsButton {
   border: 0;
   background: transparent;
-  color: #0b3552;
+  color: #17365d;
   padding: 8px 0;
   cursor: pointer;
 }
@@ -99,7 +102,7 @@
   line-height: 1.12;
   font-weight: 800;
   letter-spacing: -1.5px;
-  color: #0b3552;
+  color: #17365d;
 }
 
 .phoneLine {
@@ -134,7 +137,7 @@
   align-items: center;
   gap: 24px;
   padding: 0 20px;
-  color: #0b3552;
+  color: #17365d;
   text-align: left;
   font-size: 34px;
   font-weight: 600;
@@ -210,10 +213,10 @@
   height: 74px;
   min-width: 226px;
   flex: none;
-  border: 2px solid #159750;
+  border: 2px solid #168b58;
   border-radius: 42px;
   background: #fff;
-  color: #168a4a;
+  color: #168b58;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -231,7 +234,7 @@
   border: 1.5px solid #e6eceb;
   border-radius: 27px;
   background: #fff;
-  color: #0b3552;
+  color: #17365d;
   padding: 0 24px;
   text-align: left;
   box-shadow: 0 1px 4px #0835520b;
@@ -265,7 +268,7 @@
 
 .twoLine small {
   font-size: 25px;
-  color: #52677a;
+  color: #64748b;
 }
 
 .hostBanner {
@@ -285,7 +288,7 @@
   height: 136px;
   flex: none;
   object-fit: contain;
-  border-right: 2px solid #159750;
+  border-right: 2px solid #168b58;
   padding-right: 13px;
 }
 
@@ -310,7 +313,7 @@
 .hostBanner button {
   border: 0;
   border-radius: 24px;
-  background: linear-gradient(135deg, #18c66b, #008b43);
+  background: linear-gradient(135deg, #0dbb68, #168b58);
   color: #fff;
   font-size: 22px;
   font-weight: 700;
@@ -326,7 +329,7 @@
 }
 
 .logoutRow > span {
-  color: #dc3038;
+  color: #dc2626;
 }
 
 .logoutRow:disabled {
@@ -336,7 +339,7 @@
 
 .logoutError {
   margin: -4px 24px 12px;
-  color: #dc3038;
+  color: #dc2626;
   font-size: 14px;
 }
 
@@ -356,7 +359,7 @@
 .navItem {
   border: 0;
   background: transparent;
-  color: #0b3552;
+  color: #17365d;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -380,7 +383,7 @@
 }
 
 .selected {
-  background: linear-gradient(145deg, #20c96c, #00954a);
+  background: linear-gradient(145deg, #0dbb68, #168b58);
   color: #fff;
 }
 
@@ -407,16 +410,17 @@
 
 @media (min-width: 640px) and (max-height: 840px) {
   .phoneFrame {
-    height: max-content;
+    height: 1442px;
+    min-height: 1442px;
     max-height: none;
     flex: 0 0 auto;
     padding: 18px 16px 0;
   }
 
   .profileContent {
-    flex: 0 0 auto;
-    min-height: auto;
-    overflow: visible;
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
     padding-bottom: 8px;
   }
 
@@ -492,23 +496,23 @@
   }
 
   .topbar {
-    height: 67px;
-    padding: 0 12px;
+    height: 90px;
+    padding: 0 18px;
   }
 
   .brand {
-    font-size: 29px;
-    gap: 6px;
+    font-size: 36px;
+    gap: 8px;
   }
 
   .brandPin {
-    width: 43px;
-    height: 54px;
+    width: 72px;
+    height: 82px;
   }
 
   .settingsButton svg {
-    width: 34px;
-    height: 34px;
+    width: 46px;
+    height: 46px;
   }
 
   .profileHead {
