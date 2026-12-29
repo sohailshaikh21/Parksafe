@@ -79,11 +79,12 @@ export async function middleware(request: NextRequest) {
 
     const role = profile?.role ?? 'driver';
 
-    // /host/onboarding driver ke liye allowed hai (host banne ke liye)
-    const isHostOnboarding = pathname.startsWith('/host/onboarding');
+    // Drivers can complete host onboarding and reach its status page before becoming hosts.
+    const isHostSetup =
+      pathname.startsWith('/host/onboarding') || pathname === '/host/status';
     if (
       pathname.startsWith('/host') &&
-      !isHostOnboarding &&
+      !isHostSetup &&
       !['host', 'admin'].includes(role)
     ) {
       const url = request.nextUrl.clone();

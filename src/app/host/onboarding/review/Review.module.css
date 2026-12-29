@@ -1,0 +1,273 @@
+.reviewBody {
+  min-height: 0;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 40px;
+  color: #17365d;
+}
+
+.reviewCard {
+  flex: 0 0 auto;
+  margin: 7px 0;
+  padding: 11px 13px;
+  border: 1px solid #e5eceb;
+  border-radius: 14px;
+  box-shadow: 0 1px 5px #153e6310;
+}
+
+.reviewHead {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-bottom: 4px;
+}
+
+.mainIcon {
+  width: 42px;
+  flex: 0 0 auto;
+  display: flex;
+  justify-content: center;
+  color: #104b75;
+}
+
+.reviewTitle {
+  min-width: 0;
+  flex: 1;
+  margin: 0;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.editLink {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: #0874b8;
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+  text-decoration: underline;
+}
+
+.reviewLines {
+  margin-left: 53px;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.reviewLines > div {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr);
+}
+
+.reviewValue {
+  overflow-wrap: anywhere;
+}
+
+.statusLine {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 5px 0 0 53px;
+  font-size: 13px;
+}
+
+.statusCheck {
+  width: 19px;
+  height: 19px;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #10a45b;
+  color: #fff;
+}
+
+.statusPending {
+  background: #9aa6b8;
+}
+
+.upiLine {
+  margin: 6px 0 0 53px;
+  font-size: 13px;
+}
+
+.photoThumbnails {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+  margin: 7px 0 0 53px;
+}
+
+.photoThumbnails img {
+  display: block;
+  width: 100%;
+  height: 60px;
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+.reviewFooter {
+  margin-top: auto;
+  padding-top: 6px;
+}
+
+.agreement {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 8px 0 10px;
+  font-size: 13px;
+}
+
+.agreement input {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+  accent-color: #0878c5;
+}
+
+.agreementText {
+  text-align: center;
+}
+
+.agreementText a {
+  color: #0872b4;
+  text-decoration: underline;
+}
+
+.formError {
+  margin: 5px 0 8px;
+  padding: 7px 10px;
+  border: 1px solid #f2b8b5;
+  border-radius: 8px;
+  background: #fff5f4;
+  color: #b42318;
+  font-size: 12px;
+  line-height: 1.35;
+  text-align: center;
+}
+
+.statusMessage {
+  margin: 4px 0;
+  color: #60758a;
+  font-size: 12px;
+  text-align: center;
+}
+
+.primary {
+  width: 100%;
+  min-height: 45px;
+  border: 0;
+  border-radius: 26px;
+  background: linear-gradient(105deg, #13c66a, #00934e);
+  color: #fff;
+  font: inherit;
+  font-size: 18px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.primary:disabled {
+  background: #aeb8c4;
+  cursor: not-allowed;
+}
+
+.saveLink {
+  width: 100%;
+  min-height: 25px;
+  margin-top: 4px;
+  border: 0;
+  background: transparent;
+  color: #075eaa;
+  font: inherit;
+  font-size: 13px;
+  text-align: center;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+@media (max-width: 639px) {
+  .reviewBody {
+    padding: 0 4px 54px;
+  }
+
+  .reviewCard {
+    margin: 5px 0;
+    padding: 10px 9px;
+  }
+
+  .reviewHead {
+    gap: 7px;
+  }
+
+  .mainIcon {
+    width: 35px;
+  }
+
+  .reviewTitle {
+    font-size: 14px;
+  }
+
+  .editLink {
+    gap: 2px;
+    font-size: 12px;
+  }
+
+  .editLink svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  .reviewLines {
+    margin-left: 42px;
+    font-size: 11px;
+  }
+
+  .reviewLines > div {
+    grid-template-columns: 83px minmax(0, 1fr);
+  }
+
+  .statusLine,
+  .upiLine {
+    margin-left: 42px;
+    font-size: 11px;
+  }
+
+  .photoThumbnails {
+    gap: 5px;
+    margin-left: 42px;
+  }
+
+  .photoThumbnails img {
+    height: 54px;
+  }
+
+  .agreement {
+    align-items: flex-start;
+    font-size: 11px;
+  }
+
+  .primary {
+    min-height: 48px;
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 360px) {
+  .reviewLines > div {
+    grid-template-columns: 75px minmax(0, 1fr);
+  }
+
+  .reviewLines {
+    margin-left: 38px;
+  }
+
+  .statusLine,
+  .upiLine,
+  .photoThumbnails {
+    margin-left: 38px;
+  }
+}

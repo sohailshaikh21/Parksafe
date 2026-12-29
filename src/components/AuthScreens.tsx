@@ -79,8 +79,8 @@ function GoogleMark() {
 
 function Brand() {
   return (
-    <div className="brand">
-      <img src="/images/auth/pin-mark.png" alt="" className="brand-pin" />
+    <div className="mobile-brand">
+      <img src="/images/auth/pin-mark.png" alt="" />
       <div>
         <div className="brand-name">ParkEasy</div>
         <div className="brand-tag">Find · Book · Rent</div>
@@ -89,20 +89,8 @@ function Brand() {
   );
 }
 
-function Hero({ signup = false }: { signup?: boolean }) {
-  return (
-    <div className={`auth-hero ${signup ? 'signup-hero' : 'login-hero'}`}>
-      <img
-        src={signup ? '/images/auth/signup-hero.png' : '/images/auth/login-hero.png'}
-        alt=""
-      />
-    </div>
-  );
-}
-
 export function LoginCard() {
   const router = useRouter();
-
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [show, setShow] = useState(false);
@@ -138,83 +126,86 @@ export function LoginCard() {
   }
 
   return (
-    <section className="auth-card login-card">
-      <div className="corner-wave" />
-      <img className="top-leaves" src="/images/auth/top-leaves.png" alt="" />
+    <main className="auth-page">
+      <section className="auth-card login-card">
+        <div className="corner-wave" />
+        <img className="top-leaves" src="/images/auth/top-leaves.png" alt="" />
 
-      <Brand />
-      <Hero />
+        <Brand />
+        <div className="auth-hero">
+          <img src="/images/auth/login-hero.png" alt="" />
+        </div>
 
-      <h1>Welcome back</h1>
-      <p className="auth-subtitle">Log in to your account</p>
+        <h1>Welcome back</h1>
+        <p className="auth-subtitle">Log in to your account</p>
 
-      <form className="auth-form" onSubmit={handleLogin} noValidate>
-        <label className="field">
-          <Icon name="mail" />
-          <input
-            type="email"
-            placeholder="Email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            aria-label="Email"
-          />
-        </label>
-        {emailBad && <p className="error">Enter a valid email address.</p>}
+        <form className="auth-form" onSubmit={handleLogin} noValidate>
+          <label className="field">
+            <Icon name="mail" />
+            <input
+              type="email"
+              placeholder="Email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              aria-label="Email"
+            />
+          </label>
+          {emailBad && <p className="error">Enter a valid email address.</p>}
 
-        <label className="field">
-          <Icon name="lock" />
-          <input
-            type={show ? 'text' : 'password'}
-            placeholder="Password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            aria-label="Password"
-          />
-          <button
-            className="eye"
-            type="button"
-            onClick={() => setShow(!show)}
-            aria-label={show ? 'Hide password' : 'Show password'}
-          >
-            <Icon name={show ? 'eye' : 'eyeOff'} size={20} />
+          <label className="field">
+            <Icon name="lock" />
+            <input
+              type={show ? 'text' : 'password'}
+              placeholder="Password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              aria-label="Password"
+            />
+            <button
+              className="eye"
+              type="button"
+              onClick={() => setShow(!show)}
+              aria-label={show ? 'Hide password' : 'Show password'}
+            >
+              <Icon name={show ? 'eye' : 'eyeOff'} size={20} />
+            </button>
+          </label>
+          {passBad && <p className="error">Password must be at least 8 characters.</p>}
+
+          <div className="forgot-row">
+            <Link href="/forgot-password">Forgot password?</Link>
+          </div>
+
+          {generalError && <p className="error">{generalError}</p>}
+
+          <button className="primary" type="submit" disabled={loading}>
+            {loading ? 'Logging in...' : 'Login'}
           </button>
-        </label>
-        {passBad && <p className="error">Password must be at least 8 characters.</p>}
 
-        <div className="forgot-row">
-          <Link href="/forgot-password">Forgot password?</Link>
-        </div>
+          <div className="or-divider">
+            <span />
+            or continue with
+            <span />
+          </div>
 
-        {generalError && <p className="error">{generalError}</p>}
+          <button className="google-btn" type="button">
+            <GoogleMark />
+            Continue with Google
+          </button>
+        </form>
 
-        <button className="primary" type="submit" disabled={loading}>
-          {loading ? 'Logging in...' : 'Login'}
-        </button>
+        <p className="auth-switch">
+          New here? <Link href="/signup">Sign up</Link>
+        </p>
 
-        <div className="or-divider">
-          <span />
-          or continue with
-          <span />
-        </div>
-
-        <button className="google-btn" type="button">
-          <GoogleMark />
-          Continue with Google
-        </button>
-      </form>
-
-      <p className="auth-switch">
-        New here? <Link href="/signup">Sign up</Link>
-      </p>
-
-      <div className="bottom-waves" />
-    </section>
+        <div className="bottom-waves" />
+      </section>
+    </main>
   );
 }
 
 export function SignupCard() {
   const router = useRouter();
-
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
@@ -281,112 +272,116 @@ export function SignupCard() {
   }
 
   return (
-    <section className="auth-card signup-card">
-      <div className="corner-wave" />
-      <img className="top-leaves" src="/images/auth/top-leaves.png" alt="" />
+    <main className="auth-page">
+      <section className="auth-card signup-card">
+        <div className="corner-wave" />
+        <img className="top-leaves" src="/images/auth/top-leaves.png" alt="" />
 
-      <Brand />
-      <Hero signup />
+        <Brand />
+        <div className="auth-hero signup-hero">
+          <img src="/images/auth/signup-hero.png" alt="" />
+        </div>
 
-      <h1>Create your account</h1>
-      <p className="auth-subtitle">Join ParkEasy today</p>
+        <h1>Create your account</h1>
+        <p className="auth-subtitle">Join ParkEasy today</p>
 
-      <form className="auth-form" onSubmit={handleSignup} noValidate>
-        <label className="field">
-          <Icon name="user" />
-          <input
-            placeholder="Full name"
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            aria-label="Full name"
-          />
-        </label>
-        {errors.name && <p className="error">Enter your full name.</p>}
+        <form className="auth-form" onSubmit={handleSignup} noValidate>
+          <label className="field">
+            <Icon name="user" />
+            <input
+              placeholder="Full name"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              aria-label="Full name"
+            />
+          </label>
+          {errors.name && <p className="error">Enter your full name.</p>}
 
-        <label className="field">
-          <Icon name="mail" />
-          <input
-            type="email"
-            placeholder="Email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            aria-label="Email"
-          />
-        </label>
-        {errors.email && <p className="error">Enter a valid email address.</p>}
+          <label className="field">
+            <Icon name="mail" />
+            <input
+              type="email"
+              placeholder="Email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              aria-label="Email"
+            />
+          </label>
+          {errors.email && <p className="error">Enter a valid email address.</p>}
 
-        <label className="field">
-          <Icon name="phone" />
-          <span className="prefix">+91</span>
-          <input
-            className="phone-input"
-            type="tel"
-            inputMode="numeric"
-            maxLength={10}
-            placeholder="Phone"
-            value={phone}
-            onChange={(e) => setPhone(e.target.value.replace(/\D/g, '').slice(0, 10))}
-            aria-label="Phone number"
-          />
-        </label>
-        {errors.phone && <p className="error">Enter a 10-digit phone number.</p>}
+          <label className="field">
+            <Icon name="phone" />
+            <span className="prefix">+91</span>
+            <input
+              className="phone-input"
+              type="tel"
+              inputMode="numeric"
+              maxLength={10}
+              placeholder="Phone"
+              value={phone}
+              onChange={(e) => setPhone(e.target.value.replace(/\D/g, '').slice(0, 10))}
+              aria-label="Phone number"
+            />
+          </label>
+          {errors.phone && <p className="error">Enter a 10-digit phone number.</p>}
 
-        <label className="field">
-          <Icon name="lock" />
-          <input
-            type={show ? 'text' : 'password'}
-            placeholder="Password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            aria-label="Password"
-          />
-          <button
-            className="eye"
-            type="button"
-            onClick={() => setShow(!show)}
-            aria-label={show ? 'Hide password' : 'Show password'}
-          >
-            <Icon name={show ? 'eye' : 'eyeOff'} size={20} />
+          <label className="field">
+            <Icon name="lock" />
+            <input
+              type={show ? 'text' : 'password'}
+              placeholder="Password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              aria-label="Password"
+            />
+            <button
+              className="eye"
+              type="button"
+              onClick={() => setShow(!show)}
+              aria-label={show ? 'Hide password' : 'Show password'}
+            >
+              <Icon name={show ? 'eye' : 'eyeOff'} size={20} />
+            </button>
+          </label>
+          {errors.password && <p className="error">At least 8 characters</p>}
+
+          <label className="terms">
+            <input
+              type="checkbox"
+              checked={agree}
+              onChange={(e) => setAgree(e.target.checked)}
+            />
+            <span className="custom-check">
+              <Icon name="check" size={15} />
+            </span>
+            <span>
+              I agree to the <Link href="/terms">Terms</Link> and <Link href="/privacy">Privacy Policy</Link>
+            </span>
+          </label>
+
+          {generalError && <p className="error">{generalError}</p>}
+          {successMsg && (
+            <p className="error" style={{ color: '#0F6B35' }}>
+              {successMsg}
+            </p>
+          )}
+
+          <button className="primary" type="submit" disabled={!agree || loading}>
+            {loading ? 'Creating account...' : 'Sign up'}
           </button>
-        </label>
-        {errors.password && (
-          <p className="error">At least 8 characters</p>
-        )}
+        </form>
 
-        <label className="terms">
-          <input
-            type="checkbox"
-            checked={agree}
-            onChange={(e) => setAgree(e.target.checked)}
-          />
-          <span className="custom-check">
-            <Icon name="check" size={15} />
-          </span>
-          <span>
-            I agree to the <Link href="/terms">Terms</Link> and{' '}
-            <Link href="/privacy">Privacy Policy</Link>
-          </span>
-        </label>
+        <p className="auth-switch">
+          Already have an account? <Link href="/login">Login</Link>
+        </p>
 
-        {generalError && <p className="error">{generalError}</p>}
-        {successMsg && (
-          <p className="error" style={{ color: '#0F6B35' }}>
-            {successMsg}
-          </p>
-        )}
-
-        <button className="primary" type="submit" disabled={!agree || loading}>
-          {loading ? 'Creating account...' : 'Sign up'}
-        </button>
-      </form>
-
-      <p className="auth-switch">
-        Already have an account? <Link href="/login">Login</Link>
-      </p>
-
-      <div className="bottom-waves" />
-    </section>
+        <div className="bottom-waves" />
+      </section>
+    </main>
   );
 }
 
+// Backward-compatible exports so any import name works
+export const Login = LoginCard;
+export const Signup = SignupCard;
 export default LoginCard;

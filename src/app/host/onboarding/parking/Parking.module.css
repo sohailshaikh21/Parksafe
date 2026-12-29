@@ -1,0 +1,474 @@
+.parkingForm {
+  min-height: 0;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-bottom: 40px;
+  color: #17365d;
+}
+
+.formField {
+  min-width: 0;
+}
+
+.fieldLabel {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin: 0 0 4px;
+  color: #17365d;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.required {
+  color: #dc3545;
+}
+
+.textInput {
+  box-sizing: border-box;
+  width: 100%;
+  height: 34px;
+  padding: 0 10px;
+  border: 1.5px solid #bdcbd4;
+  border-radius: 9px;
+  outline: none;
+  background: #fff;
+  color: #17365d;
+  font: inherit;
+  font-size: 14px;
+}
+
+.textInput:focus,
+.slotControl:focus-within,
+.priceInput:focus-within {
+  border-color: #0eaa62;
+  box-shadow: 0 0 0 2px #0eaa601a;
+}
+
+.textInput::placeholder {
+  color: #536b82;
+  opacity: 1;
+}
+
+.categoryField {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.categoryField legend {
+  padding: 0;
+}
+
+.categoryChips {
+  display: flex;
+  justify-content: space-between;
+  gap: 7px;
+}
+
+.categoryChip {
+  min-width: 0;
+  min-height: 29px;
+  flex: 1;
+  padding: 3px 10px;
+  border: 1px solid #c1d0da;
+  border-radius: 18px;
+  background: #fff;
+  color: #17365d;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.categoryActive {
+  border-color: #078bd4;
+  background: #078bd4;
+  color: #fff;
+}
+
+.addressBlock {
+  min-width: 0;
+}
+
+.addressHeading,
+.daysHeading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.addressHeading .fieldLabel,
+.daysHeading .fieldLabel {
+  margin-bottom: 4px;
+}
+
+.locationButton {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: #1767a0;
+  font: inherit;
+  font-size: 12px;
+  white-space: nowrap;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.mapPreview {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: 62px;
+  margin-top: 6px;
+  border-radius: 7px;
+  object-fit: cover;
+}
+
+.twoColumns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.slotControl,
+.priceInput {
+  box-sizing: border-box;
+  width: 100%;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  border: 1.5px solid #bdcbd4;
+  border-radius: 9px;
+  background: #fff;
+}
+
+.slotControl button {
+  width: 33px;
+  height: 100%;
+  flex: 0 0 auto;
+  border: 0;
+  background: #f4f9fc;
+  color: #17365d;
+  font: inherit;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.slotControl input,
+.priceInput input {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #17365d;
+  font: inherit;
+  font-size: 14px;
+  text-align: center;
+}
+
+.priceInput span {
+  padding-left: 10px;
+  color: #17365d;
+  font-size: 15px;
+}
+
+.openDaysBlock {
+  min-width: 0;
+}
+
+.openAll {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #17365d;
+  font-size: 12px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.openAll input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.switchTrack {
+  width: 31px;
+  height: 17px;
+  position: relative;
+  border-radius: 18px;
+  background: #aeb9c8;
+}
+
+.switchTrack::before {
+  content: "";
+  width: 13px;
+  height: 13px;
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 0.15s;
+}
+
+.openAll input:checked + .switchTrack {
+  background: #0ab866;
+}
+
+.openAll input:checked + .switchTrack::before {
+  transform: translateX(14px);
+}
+
+.openAll input:focus-visible + .switchTrack {
+  outline: 2px solid #0eaa62;
+  outline-offset: 2px;
+}
+
+.dayChips {
+  display: flex;
+  gap: 5px;
+}
+
+.dayChip {
+  min-width: 0;
+  height: 25px;
+  flex: 1;
+  padding: 0 4px;
+  border: 1px solid #c1d0da;
+  border-radius: 8px;
+  background: #fff;
+  color: #17365d;
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.daySelected {
+  border-color: #078bd4;
+  background: #eef8ff;
+}
+
+.feeHint {
+  min-height: 27px;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 5px 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 8px;
+  background: #e8f4ff;
+  color: #17365d;
+  font-size: 12px;
+  text-align: center;
+}
+
+.feeHint > span {
+  color: #1766a2;
+  font-weight: 700;
+}
+
+.photosBlock {
+  min-width: 0;
+}
+
+.photosBlock > .fieldLabel {
+  margin-bottom: 4px;
+}
+
+.photosRow {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content;
+  align-items: center;
+  gap: 10px;
+}
+
+.uploadBox {
+  min-height: 45px;
+  min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 5px 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1.5px dashed #cbd6df;
+  border-radius: 10px;
+  color: #0875b7;
+  cursor: pointer;
+  text-align: center;
+  font-size: 13px;
+}
+
+.uploadBox > span {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.uploadBox small {
+  color: #23425d;
+  font-size: 10px;
+}
+
+.uploadBox input {
+  display: none;
+}
+
+.photoCount {
+  justify-self: end;
+  color: #17365d;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.photoPreviews {
+  display: flex;
+  gap: 5px;
+  margin-top: 5px;
+}
+
+.photoPreviews img {
+  width: 58px;
+  height: 38px;
+  border-radius: 5px;
+  object-fit: cover;
+}
+
+.selectedPhotos {
+  margin: 3px 0 0;
+  overflow: hidden;
+  color: #168b58;
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.formError {
+  margin: 0;
+  color: #b42318;
+  font-size: 12px;
+  line-height: 1.3;
+  text-align: center;
+}
+
+.primary {
+  width: 100%;
+  min-height: 47px;
+  margin-top: auto;
+  border: 0;
+  border-radius: 28px;
+  background: linear-gradient(105deg, #13c66a, #00934e);
+  color: #fff;
+  font: inherit;
+  font-size: 20px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.primary:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.primary span {
+  font-size: 23px;
+}
+
+.saveLink {
+  min-height: 24px;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  color: #075eaa;
+  font: inherit;
+  font-size: 13px;
+  text-align: center;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.saveLink:disabled {
+  cursor: wait;
+}
+
+@media (max-width: 639px) {
+  .parkingForm {
+    gap: 12px;
+    padding: 0 4px 54px;
+  }
+
+  .fieldLabel {
+    font-size: 14px;
+  }
+
+  .textInput,
+  .slotControl,
+  .priceInput {
+    height: 38px;
+    font-size: 14px;
+  }
+
+  .categoryChip {
+    padding: 3px 5px;
+    font-size: 12px;
+  }
+
+  .locationButton {
+    font-size: 11px;
+  }
+
+  .mapPreview {
+    height: 74px;
+  }
+
+  .twoColumns {
+    gap: 9px;
+  }
+
+  .dayChips {
+    gap: 4px;
+  }
+
+  .dayChip {
+    height: 31px;
+    font-size: 11px;
+  }
+
+  .feeHint {
+    font-size: 11px;
+  }
+
+  .uploadBox {
+    min-height: 56px;
+    font-size: 12px;
+  }
+
+  .photoCount {
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 360px) {
+  .photosRow {
+    gap: 5px;
+  }
+
+  .photoCount {
+    font-size: 9px;
+  }
+}
