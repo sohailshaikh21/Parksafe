@@ -185,7 +185,7 @@ export default function HostOnboardingReviewPage() {
         city:
           metadataCity?.trim() ||
           listing?.city?.trim() ||
-          "—",
+          "Mumbai",
         kyc: kycResult.data,
         kycAvailable: !kycResult.error,
         listing,
@@ -279,7 +279,7 @@ export default function HostOnboardingReviewPage() {
           <div className={styles.reviewLines}>
             <div><span>Name</span><span className={styles.reviewValue}>: {review?.name || "—"}</span></div>
             <div><span>Phone</span><span className={styles.reviewValue}>: {review?.phone || "—"}</span></div>
-            <div><span>City</span><span className={styles.reviewValue}>: {review?.city || "—"}</span></div>
+            <div><span>City</span><span className={styles.reviewValue}>: {review?.city || "Mumbai"}</span></div>
           </div>
         </section>
 

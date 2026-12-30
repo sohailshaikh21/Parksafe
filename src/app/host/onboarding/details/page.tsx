@@ -7,7 +7,15 @@ import { Icon, OnboardingShell } from "../OnboardingUI";
 import styles from "../Onboarding.module.css";
 
 function digitsOnly(value: string) {
-  return value.replace(/\D/g, "").slice(0, 10);
+  return value.replace(/\D/g, "");
+}
+
+function cleanPhone(value: string) {
+  let digits = digitsOnly(value);
+  if (digits.length > 10 && digits.startsWith("91")) {
+    digits = digits.slice(-10);
+  }
+  return digits.slice(-10);
 }
 
 function formatPhone(value: string) {
@@ -65,12 +73,7 @@ export default function HostOnboardingDetailsPage() {
 
         const savedPhone =
           data?.phone || (typeof metadataPhone === "string" ? metadataPhone : "");
-        const normalizedPhone = digitsOnly(savedPhone);
-        setPhone(
-          normalizedPhone.length === 12 && normalizedPhone.startsWith("91")
-            ? normalizedPhone.slice(2)
-            : normalizedPhone
-        );
+        setPhone(cleanPhone(savedPhone));
 
         if (metaKind === "Rental" || metaKind === "Commercial") setKind(metaKind);
         if (typeof metaCity === "string" && metaCity.trim()) setCity(metaCity);
@@ -124,7 +127,6 @@ export default function HostOnboardingDetailsPage() {
       return;
     }
 
-    // Save Step 1 choices (kind + city) in auth metadata for Step 3 prefilling
     await supabase.auth.updateUser({
       data: {
         full_name: name.trim(),
@@ -191,7 +193,7 @@ export default function HostOnboardingDetailsPage() {
                   autoComplete="tel-national"
                   maxLength={11}
                   aria-label="10-digit phone number"
-                  onChange={(event) => setPhone(digitsOnly(event.target.value))}
+                  onChange={(event) => setPhone(cleanPhone(event.target.value))}
                   disabled={profileLoading || saving}
                 />
               </div>

@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { createClient } from '@/lib/supabase/client';
+import styles from './AuthScreens.module.css';
 
 type IconName = 'mail' | 'lock' | 'eye' | 'eyeOff' | 'phone' | 'user' | 'check';
 
@@ -79,11 +80,11 @@ function GoogleMark() {
 
 function Brand() {
   return (
-    <div className="mobile-brand">
-      <img src="/images/auth/pin-mark.png" alt="" />
-      <div>
-        <div className="brand-name">ParkEasy</div>
-        <div className="brand-tag">Find · Book · Rent</div>
+    <div className={styles.brand}>
+      <img src="/images/auth/pin-mark.png" alt="" className={styles.brandPin} />
+      <div className={styles.brandText}>
+        <span className={styles.brandName}>ParkEasy</span>
+        <span className={styles.brandTag}>Find · Book · Rent</span>
       </div>
     </div>
   );
@@ -126,79 +127,90 @@ export function LoginCard() {
   }
 
   return (
-    <main className="auth-page">
-      <section className="auth-card login-card">
-        <div className="corner-wave" />
-        <img className="top-leaves" src="/images/auth/top-leaves.png" alt="" />
+    <main className={styles.authPage}>
+      <section className={styles.phoneFrame}>
+        <div className={styles.cornerWave} />
+        <img className={styles.topLeaves} src="/images/auth/top-leaves.png" alt="" />
 
         <Brand />
-        <div className="auth-hero">
+
+        <div className={styles.hero}>
           <img src="/images/auth/login-hero.png" alt="" />
         </div>
 
-        <h1>Welcome back</h1>
-        <p className="auth-subtitle">Log in to your account</p>
+        <div className={styles.heading}>
+          <h1>Welcome back</h1>
+          <p className={styles.subtitle}>Log in to your account</p>
+        </div>
 
-        <form className="auth-form" onSubmit={handleLogin} noValidate>
-          <label className="field">
-            <Icon name="mail" />
-            <input
-              type="email"
-              placeholder="Email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              aria-label="Email"
-            />
-          </label>
-          {emailBad && <p className="error">Enter a valid email address.</p>}
+        <form className={styles.form} onSubmit={handleLogin} noValidate>
+          <div>
+            <label className={styles.field}>
+              <span className={styles.fieldIcon}>
+                <Icon name="mail" />
+              </span>
+              <input
+                type="email"
+                placeholder="Email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                aria-label="Email"
+              />
+            </label>
+            {emailBad && <p className={styles.error}>Enter a valid email address.</p>}
+          </div>
 
-          <label className="field">
-            <Icon name="lock" />
-            <input
-              type={show ? 'text' : 'password'}
-              placeholder="Password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              aria-label="Password"
-            />
-            <button
-              className="eye"
-              type="button"
-              onClick={() => setShow(!show)}
-              aria-label={show ? 'Hide password' : 'Show password'}
-            >
-              <Icon name={show ? 'eye' : 'eyeOff'} size={20} />
-            </button>
-          </label>
-          {passBad && <p className="error">Password must be at least 8 characters.</p>}
+          <div>
+            <label className={styles.field}>
+              <span className={styles.fieldIcon}>
+                <Icon name="lock" />
+              </span>
+              <input
+                type={show ? 'text' : 'password'}
+                placeholder="Password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                aria-label="Password"
+              />
+              <button
+                className={styles.eye}
+                type="button"
+                onClick={() => setShow(!show)}
+                aria-label={show ? 'Hide password' : 'Show password'}
+              >
+                <Icon name={show ? 'eye' : 'eyeOff'} size={20} />
+              </button>
+            </label>
+            {passBad && <p className={styles.error}>Password must be at least 8 characters.</p>}
+          </div>
 
-          <div className="forgot-row">
+          <div className={styles.forgotRow}>
             <Link href="/forgot-password">Forgot password?</Link>
           </div>
 
-          {generalError && <p className="error">{generalError}</p>}
+          {generalError && <p className={styles.generalError}>{generalError}</p>}
 
-          <button className="primary" type="submit" disabled={loading}>
+          <button className={styles.primary} type="submit" disabled={loading}>
             {loading ? 'Logging in...' : 'Login'}
           </button>
 
-          <div className="or-divider">
+          <div className={styles.divider}>
             <span />
             or continue with
             <span />
           </div>
 
-          <button className="google-btn" type="button">
+          <button className={styles.googleBtn} type="button">
             <GoogleMark />
             Continue with Google
           </button>
         </form>
 
-        <p className="auth-switch">
+        <p className={styles.switchLine}>
           New here? <Link href="/signup">Sign up</Link>
         </p>
 
-        <div className="bottom-waves" />
+        <div className={styles.bottomWaves} />
       </section>
     </main>
   );
@@ -272,116 +284,130 @@ export function SignupCard() {
   }
 
   return (
-    <main className="auth-page">
-      <section className="auth-card signup-card">
-        <div className="corner-wave" />
-        <img className="top-leaves" src="/images/auth/top-leaves.png" alt="" />
+    <main className={styles.authPage}>
+      <section className={styles.phoneFrame}>
+        <div className={styles.cornerWave} />
+        <img className={styles.topLeaves} src="/images/auth/top-leaves.png" alt="" />
 
         <Brand />
-        <div className="auth-hero signup-hero">
+
+        <div className={`${styles.hero} ${styles.heroSignup}`}>
           <img src="/images/auth/signup-hero.png" alt="" />
         </div>
 
-        <h1>Create your account</h1>
-        <p className="auth-subtitle">Join ParkEasy today</p>
+        <div className={styles.heading}>
+          <h1>Create your account</h1>
+          <p className={styles.subtitle}>Join ParkEasy today</p>
+        </div>
 
-        <form className="auth-form" onSubmit={handleSignup} noValidate>
-          <label className="field">
-            <Icon name="user" />
-            <input
-              placeholder="Full name"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              aria-label="Full name"
-            />
-          </label>
-          {errors.name && <p className="error">Enter your full name.</p>}
+        <form className={styles.form} onSubmit={handleSignup} noValidate>
+          <div>
+            <label className={styles.field}>
+              <span className={styles.fieldIcon}>
+                <Icon name="user" />
+              </span>
+              <input
+                placeholder="Full name"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                aria-label="Full name"
+              />
+            </label>
+            {errors.name && <p className={styles.error}>Enter your full name.</p>}
+          </div>
 
-          <label className="field">
-            <Icon name="mail" />
-            <input
-              type="email"
-              placeholder="Email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              aria-label="Email"
-            />
-          </label>
-          {errors.email && <p className="error">Enter a valid email address.</p>}
+          <div>
+            <label className={styles.field}>
+              <span className={styles.fieldIcon}>
+                <Icon name="mail" />
+              </span>
+              <input
+                type="email"
+                placeholder="Email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                aria-label="Email"
+              />
+            </label>
+            {errors.email && <p className={styles.error}>Enter a valid email address.</p>}
+          </div>
 
-          <label className="field">
-            <Icon name="phone" />
-            <span className="prefix">+91</span>
-            <input
-              className="phone-input"
-              type="tel"
-              inputMode="numeric"
-              maxLength={10}
-              placeholder="Phone"
-              value={phone}
-              onChange={(e) => setPhone(e.target.value.replace(/\D/g, '').slice(0, 10))}
-              aria-label="Phone number"
-            />
-          </label>
-          {errors.phone && <p className="error">Enter a 10-digit phone number.</p>}
+          <div>
+            <label className={styles.field}>
+              <span className={styles.fieldIcon}>
+                <Icon name="phone" />
+              </span>
+              <span className={styles.prefix}>+91</span>
+              <input
+                type="tel"
+                inputMode="numeric"
+                maxLength={10}
+                placeholder="Phone"
+                value={phone}
+                onChange={(e) => setPhone(e.target.value.replace(/\D/g, '').slice(0, 10))}
+                aria-label="Phone number"
+              />
+            </label>
+            {errors.phone && <p className={styles.error}>Enter a 10-digit phone number.</p>}
+          </div>
 
-          <label className="field">
-            <Icon name="lock" />
-            <input
-              type={show ? 'text' : 'password'}
-              placeholder="Password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              aria-label="Password"
-            />
-            <button
-              className="eye"
-              type="button"
-              onClick={() => setShow(!show)}
-              aria-label={show ? 'Hide password' : 'Show password'}
-            >
-              <Icon name={show ? 'eye' : 'eyeOff'} size={20} />
-            </button>
-          </label>
-          {errors.password && <p className="error">At least 8 characters</p>}
+          <div>
+            <label className={styles.field}>
+              <span className={styles.fieldIcon}>
+                <Icon name="lock" />
+              </span>
+              <input
+                type={show ? 'text' : 'password'}
+                placeholder="Password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                aria-label="Password"
+              />
+              <button
+                className={styles.eye}
+                type="button"
+                onClick={() => setShow(!show)}
+                aria-label={show ? 'Hide password' : 'Show password'}
+              >
+                <Icon name={show ? 'eye' : 'eyeOff'} size={20} />
+              </button>
+            </label>
+            {errors.password && <p className={styles.error}>At least 8 characters</p>}
+          </div>
 
-          <label className="terms">
+          <label className={styles.terms}>
             <input
               type="checkbox"
               checked={agree}
               onChange={(e) => setAgree(e.target.checked)}
             />
-            <span className="custom-check">
-              <Icon name="check" size={15} />
+            <span className={styles.customCheck}>
+              <Icon name="check" size={14} />
             </span>
             <span>
-              I agree to the <Link href="/terms">Terms</Link> and <Link href="/privacy">Privacy Policy</Link>
+              I agree to the <Link href="/terms">Terms</Link> and{' '}
+              <Link href="/privacy">Privacy Policy</Link>
             </span>
           </label>
 
-          {generalError && <p className="error">{generalError}</p>}
-          {successMsg && (
-            <p className="error" style={{ color: '#0F6B35' }}>
-              {successMsg}
-            </p>
-          )}
+          {generalError && <p className={styles.generalError}>{generalError}</p>}
+          {successMsg && <p className={styles.successMsg}>{successMsg}</p>}
 
-          <button className="primary" type="submit" disabled={!agree || loading}>
+          <button className={styles.primary} type="submit" disabled={!agree || loading}>
             {loading ? 'Creating account...' : 'Sign up'}
           </button>
         </form>
 
-        <p className="auth-switch">
+        <p className={styles.switchLine}>
           Already have an account? <Link href="/login">Login</Link>
         </p>
 
-        <div className="bottom-waves" />
+        <div className={styles.bottomWaves} />
       </section>
     </main>
   );
 }
 
-// Backward-compatible exports so any import name works
 export const Login = LoginCard;
 export const Signup = SignupCard;
 export default LoginCard;
