@@ -81,7 +81,10 @@ export async function middleware(request: NextRequest) {
 
     // Drivers can complete host onboarding and reach its status page before becoming hosts.
     const isHostSetup =
-      pathname.startsWith('/host/onboarding') || pathname === '/host/status';
+      pathname.startsWith('/host/onboarding') ||
+      pathname === '/host/status' ||
+      pathname === '/host/listings' ||
+      pathname.startsWith('/host/listings/');
     if (
       pathname.startsWith('/host') &&
       !isHostSetup &&
